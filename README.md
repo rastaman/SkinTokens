@@ -68,10 +68,15 @@ See the [project page](https://zjp-shadow.github.io/works/SkinTokens/) for the f
     uv pip install -r requirements.txt
     ```
 
-4. Install [flash-attn](https://github.com/Dao-AILab/flash-attention):
+4. Install [flash-attn](https://github.com/Dao-AILab/flash-attention) **(NVIDIA only)**:
     ```sh
     uv pip install flash-attn --no-build-isolation
     ```
+
+    On **AMD ROCm / HIP** skip this step. This fork falls back to PyTorch
+    `scaled_dot_product_attention` (`sdpa`) and a `flash_attn_interface` shim.
+    See [ROCM.md](ROCM.md). Do not `pip install flash-attn` or `spconv-cu*` on
+    an AMD box (CUDA wheels).
 
 5. Download pretrained models:
     ```sh
